@@ -6,10 +6,7 @@ Co-founder and Developer Manager at [GZV](https://www.gzv.one/gzver/quach-thanh-
 
 [Website](https://www.quachthanhlong.com) · [LinkedIn](https://www.linkedin.com/in/quach-long-338018274/) · [YouTube](https://www.youtube.com/@southstephen) · [Email](mailto:stephensouth1307@gmail.com)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
-  <img src="assets/stats-light.svg" width="100%" alt="10,707 contributions in the last year, over 680 merged pull requests, 316 public repositories, 50 followers" />
-</picture>
+<img src="assets/stats.svg" width="100%" alt="10,707 contributions in the last year, over 680 merged pull requests, 316 public repositories, 50 followers" />
 
 <sub>As of December 2026, private work included.</sub>
 
@@ -23,12 +20,7 @@ A platform where a business launches a website from an industry theme, then runs
 
 React, TypeScript, Supabase, Cloudflare · [webservice.gzv.one](https://webservice.gzv.one)
 
-<a href="https://github.com/StephenSouth13/NihongoLife">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/nihongolife-logo-dark.png" />
-    <img src="assets/nihongolife-logo-light.png" height="72" alt="NihongoLife" />
-  </picture>
-</a>
+<a href="https://github.com/StephenSouth13/NihongoLife"><img src="assets/nihongolife-logo.png" height="96" alt="NihongoLife" /></a>
 
 ### NihongoLife
 
