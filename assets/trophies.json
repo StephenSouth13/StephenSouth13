@@ -1,13 +1,12 @@
 {
-  "contributions": 10713,
+  "contributions": 10723,
   "prs": 683,
   "repos": 316,
-  "stars": 270,
+  "stars": 478,
   "followers": 50,
   "issues": 11,
   "reviews": 0,
   "atLeast": [
-    "prs",
-    "stars"
+    "prs"
   ]
 }
