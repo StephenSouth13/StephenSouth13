@@ -73,6 +73,20 @@ const METAL = {
   silver: ['#ffffff', '#c3cede', '#74839a'],
   bronze: ['#ffdcbc', '#d98e55', '#8a4b22'],
 }
+// Motion lives in CSS because GitHub blocks scripts. Without motion the cups look finished too.
+const STYLE = `<style>
+.glow{transform-origin:66px 62px;animation:glow 3.6s ease-in-out infinite}
+.shine{opacity:0;animation:shine 6s ease-in-out infinite}
+.spark{opacity:0;transform-box:fill-box;transform-origin:center;animation:spark 3.6s ease-in-out infinite}
+.edge{animation:edge 3.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.65;transform:scale(.88)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes edge{0%,100%{stroke-opacity:.45}50%{stroke-opacity:1}}
+@keyframes shine{0%,55%{opacity:0;transform:translateX(-70px)}60%{opacity:.85}78%{opacity:.85}84%,100%{opacity:0;transform:translateX(100px)}}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.glow,.shine,.spark,.edge{animation:none}}
+</style>`
+const CUP = 'M39 22h54c1 30-5 47-19 54v11h9c4 0 6 3 6 7H43c0-4 2-7 6-7h9V76C44 69 38 52 39 22z'
+const SPARKS = [[24, 24, 1], [108, 18, .8], [112, 74, .65], [19, 80, .7]]
 const metal = (l) => (l[0] === 'S' ? 'gold' : l[0] === 'A' ? 'silver' : 'bronze')
 
 export function draw(d) {
@@ -91,21 +105,23 @@ export function draw(d) {
   const alt = cups.map(([l, value, name]) => `${name}: ${value}, level ${l}`).join('; ')
   const defs = Object.entries(METAL).map(([name, [a, b, c]]) =>
     `<linearGradient id="${name}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>` +
-    `<radialGradient id="${name}-glow"><stop offset="0" stop-color="${b}" stop-opacity=".34"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`).join('')
+    `<radialGradient id="${name}-glow"><stop offset="0" stop-color="${b}" stop-opacity=".62"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`).join('')
   const W = 132, G = 9.6
   const tiles = cups.map(([l, value, name], i) => {
-    const m = metal(l), x = (i * (W + G)).toFixed(1), size = l.length > 2 ? 17 : l.length > 1 ? 20 : 25
-    return `<g transform="translate(${x} 0)"><rect x=".75" y=".75" width="${W - 1.5}" height="182.5" rx="14" fill="url(#card)" stroke="url(#${m})" stroke-opacity=".55" stroke-width="1.5"/>` +
-      `<circle cx="66" cy="62" r="58" fill="url(#${m}-glow)"/>` +
+    const m = metal(l), x = (i * (W + G)).toFixed(1), size = l.length > 2 ? 17 : l.length > 1 ? 20 : 25, wait = (n) => `style="animation-delay:${(i * .45 + n).toFixed(2)}s"`
+    return `<g transform="translate(${x} 0)"><rect class="edge" ${wait(0)} x=".75" y=".75" width="${W - 1.5}" height="182.5" rx="14" fill="url(#card)" stroke="url(#${m})" stroke-opacity=".55" stroke-width="1.5"/>` +
+      `<circle class="glow" ${wait(0)} cx="66" cy="62" r="56" fill="url(#${m}-glow)"/>` +
       `<g fill="none" stroke="url(#${m})" stroke-width="5.5" stroke-linecap="round"><path d="M41 32c-19-3-21 26 5 31"/><path d="M91 32c19-3 21 26-5 31"/></g>` +
-      `<path d="M39 22h54c1 30-5 47-19 54v11h9c4 0 6 3 6 7H43c0-4 2-7 6-7h9V76C44 69 38 52 39 22z" fill="url(#${m})"/>` +
+      `<path d="${CUP}" fill="url(#${m})"/>` +
       `<path d="M45 27c0 18 3 31 10 39" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>` +
       `<rect x="37" y="96" width="58" height="9" rx="3" fill="url(#${m})"/>` +
       `<text x="66" y="${size > 20 ? 55 : 53}" font-size="${size}" font-weight="800" fill="#1a2440">${l}</text>` +
+      `<g clip-path="url(#cup)"><path class="shine" ${wait(0)} d="M48 8h16L42 112H26z" fill="url(#light)"/></g>` +
+      SPARKS.map(([sx, sy, k], n) => `<g transform="translate(${sx} ${sy}) scale(${k})"><path class="spark" ${wait(n * .85)} d="M0-8 1.8-1.8 8 0 1.8 1.8 0 8-1.8 1.8-8 0-1.8-1.8z" fill="${METAL[m][0]}"/></g>`).join('') +
       `<text x="66" y="140" font-size="21" font-weight="700" fill="#fff">${value}</text>` +
       `<text x="66" y="162" font-size="13" fill="#b9c5dc">${name}</text></g>`
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="184" viewBox="0 0 840 184" role="img" aria-label="${alt}"><defs><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c50"/><stop offset="1" stop-color="#101a32"/></linearGradient>${defs}</defs><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle">${tiles}</g></svg>\n`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="184" viewBox="0 0 840 184" role="img" aria-label="${alt}">${STYLE}<defs><clipPath id="cup"><path d="${CUP}"/></clipPath><linearGradient id="light"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c50"/><stop offset="1" stop-color="#101a32"/></linearGradient>${defs}</defs><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" text-anchor="middle">${tiles}</g></svg>\n`
 }
 
 if (process.argv[1]?.endsWith('trophies.mjs')) {
