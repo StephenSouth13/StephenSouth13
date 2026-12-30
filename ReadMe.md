@@ -6,21 +6,21 @@ Co-founder and Developer Manager at [GZV](https://www.gzv.one/gzver/quach-thanh-
 
 [Website](https://www.quachthanhlong.com) · [LinkedIn](https://www.linkedin.com/in/quach-long-338018274/) · [YouTube](https://www.youtube.com/@southstephen) · [Email](mailto:stephensouth1307@gmail.com)
 
-<img src="assets/stats.svg" width="100%" alt="10,707 contributions in the last year, over 680 merged pull requests, 316 public repositories, 50 followers" />
+<img src="assets/stats.svg" width="100%" alt="GitHub rank A, 10,707 contributions in the last year, over 680 merged pull requests, 316 public repositories, 50 followers" />
 
-<sub>As of December 2026, private work included.</sub>
+<sub>As of December 2026, private work included. Rank uses the <a href="https://github.com/anuraghazra/github-readme-stats">GitHub Readme Stats</a> formula.</sub>
+
+## Tools
+
+<img src="assets/tools.svg" width="100%" alt="TypeScript, React, Next.js, Tailwind CSS, Node.js, Vite, Supabase, PostgreSQL, Cloudflare, Go, Rust, Docker, Unity, C# and .NET, Flutter, Spring Boot, Python, GitHub Actions" />
 
 ## Projects
 
-<a href="https://webservice.gzv.one"><img src="assets/gzv-logo.png" height="96" alt="GZV" /></a>
-
-### GZV Suite
-
-A platform where a business launches a website from an industry theme, then runs its CRM, HRM and ERP in the same workspace. I built nearly all of it, including a store with 71 themes and a marketplace for multiple sellers.
-
-React, TypeScript, Supabase, Cloudflare · [webservice.gzv.one](https://webservice.gzv.one)
-
-<a href="https://github.com/StephenSouth13/NihongoLife"><img src="assets/nihongolife-logo.png" height="96" alt="NihongoLife" /></a>
+<p>
+  <a href="https://webservice.gzv.one"><img src="assets/gzv-logo.png" height="84" alt="GZV Web Service" /></a>
+  <a href="http://askgroup.vn"><img src="assets/askgroup-logo.png" height="84" alt="ASK GROUP" /></a>
+  <a href="https://github.com/StephenSouth13/NihongoLife"><img src="assets/nihongolife-logo.png" height="84" alt="NihongoLife" /></a>
+</p>
 
 ### NihongoLife
 
