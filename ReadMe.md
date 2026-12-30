@@ -1,4 +1,4 @@
-# Quách Thành Long
+<img src="assets/header.svg" width="100%" alt="Quách Thành Long" />
 
 Co-founder and Developer Manager at [GZV](https://www.gzv.one/gzver/quach-thanh-long), and IT Department Head at [MSC Center](https://www.msc.edu.vn), Ho Chi Minh City. I build web platforms, educational games and the systems that businesses run on. I also study investment economics at UEH.
 
