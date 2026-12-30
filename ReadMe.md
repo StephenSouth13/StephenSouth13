@@ -1,10 +1,36 @@
 # Quách Thành Long
 
-CTO at MSC, based in Ho Chi Minh City. I build business software for Vietnamese companies, and I lead a small team making a game that teaches Japanese. I also study investment economics at UEH.
+Co-founder and Developer Manager at [GZV](https://www.gzv.one/gzver/quach-thanh-long), Ho Chi Minh City. I build web platforms, educational games and the systems that businesses run on. I also study investment economics at UEH.
 
-[Website](https://www.quachthanhlong.com) · [Email](mailto:contact@quachthanhlong.com) · [YouTube](https://www.youtube.com/@NihongoLifeGame)
+> Technology gives me the tools. Economics gives me the vision.
 
-## NihongoLife
+[Website](https://www.quachthanhlong.com) · [LinkedIn](https://www.linkedin.com/in/quach-long-338018274/) · [YouTube](https://www.youtube.com/@southstephen) · [Email](mailto:stephensouth1307@gmail.com)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+  <img src="assets/stats-light.svg" width="100%" alt="10,707 contributions in the last year, over 680 merged pull requests, 316 public repositories, 50 followers" />
+</picture>
+
+<sub>As of December 2026, private work included.</sub>
+
+## Projects
+
+<a href="https://webservice.gzv.one"><img src="assets/gzv-logo.png" height="96" alt="GZV" /></a>
+
+### GZV Suite
+
+A platform where a business launches a website from an industry theme, then runs its CRM, HRM and ERP in the same workspace. I built nearly all of it, including a store with 71 themes and a marketplace for multiple sellers.
+
+React, TypeScript, Supabase, Cloudflare · [webservice.gzv.one](https://webservice.gzv.one)
+
+<a href="https://github.com/StephenSouth13/NihongoLife">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/nihongolife-logo-dark.png" />
+    <img src="assets/nihongolife-logo-light.png" height="72" alt="NihongoLife" />
+  </picture>
+</a>
+
+### NihongoLife
 
 A 3D life-sim for Vietnamese speakers learning Japanese. You buy train tickets, order sushi and go to class, and you have to do it in Japanese.
 
@@ -13,24 +39,17 @@ A 3D life-sim for Vietnamese speakers learning Japanese. You buy train tickets, 
   <img src="assets/nihongolife-station.jpg" width="49%" alt="Buying a train ticket in Japanese in NihongoLife" />
 </p>
 
-Made in Unity with Nguyễn Lê Gia Huy and Lương Nguyễn Tấn Dũng. It won the Promising Prize (Giải Triển vọng) at VTC Academy's Unique Project 2025.
+I lead the team, with Nguyễn Lê Gia Huy and Lương Nguyễn Tấn Dũng. It won the Promising Prize (Giải Triển vọng) at VTC Academy's Unique Project 2025.
 
-[Play in the browser](https://quachthanh-long.itch.io/nihongolife-r2) · [Source code](https://github.com/StephenSouth13/NihongoLife)
+Unity, C# · [Play in the browser](https://quachthanh-long.itch.io/nihongolife-r2) · [Source code](https://github.com/StephenSouth13/NihongoLife)
 
-## GZV Web Service
+### Client websites
 
-A platform where a business can launch a website from an industry theme and run its CRM, ERP and HRM in the same workspace. The code is private.
+- **[Gánh Ngon Phú Quốc](https://ganhngon.com):** a restaurant's site with a multilingual QR menu, table booking and vouchers.
+- **[Quang Dũng Nihongo](https://quangdungnihongo.com):** Japanese courses from N5 to N1, with mock JLPT exams.
 
-Built with React, TypeScript, Supabase and Cloudflare.
+## Outside the code
 
-[webservice.gzv.one](https://webservice.gzv.one)
-
-## What I work with
-
-- **Web:** TypeScript, React, Next.js, Tailwind CSS
-- **Backend and data:** PostgreSQL, Supabase, Node.js, Spring Boot
-- **Games:** Unity, C#
-- **Mobile:** Flutter
-- **Infrastructure:** Cloudflare, Linux, GitHub Actions
-
-Questions about NihongoLife are welcome in its [issues](https://github.com/StephenSouth13/NihongoLife/issues). For anything else, email me.
+- First Prize Talent Scholarship, VTC Academy
+- Top 3 in a business analyst competition
+- 42 km champion, Vietnam Student Marathon
