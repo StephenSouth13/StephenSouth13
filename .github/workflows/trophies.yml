@@ -1,0 +1,35 @@
+name: Update trophies
+
+on:
+  schedule:
+    - cron: "23 20 * * *" # 03:23 in Vietnam
+  push:
+    branches: [main]
+    paths: ["scripts/trophies.mjs", ".github/workflows/trophies.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trophies
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the cups
+        env:
+          # Optional: add a read-only PROFILE_TOKEN secret to count private work exactly.
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: node scripts/trophies.mjs
+      - name: Save when something changed
+        run: |
+          git diff --quiet -- assets && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update trophies"
+          git pull --rebase --quiet
+          git push
